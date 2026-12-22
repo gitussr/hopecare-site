@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Hope Care — design tokens
+   Source of truth: HopeCare_Brand_Guide.docx v1.0 (19 Dec 2026), sections 3–5.
+   Teal values are PROVISIONAL until sampled from the master logo (Brand Guide 3.1).
+   If they change, update --color-primary / --color-primary-dark / --color-primary-soft
+   and re-run the contrast checks listed in docs/DESIGN-SYSTEM.md.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-var.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora-latin-var.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora-latin-italic-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Brand colour (Brand Guide 3.1) ---- */
+  --color-primary: #0F5C5C;        /* Hope Teal */
+  --color-primary-dark: #0B4545;   /* Deep Teal */
+  --color-primary-soft: #E8F3F2;   /* Soft Teal */
+
+  --color-accent: #B45309;         /* Warm Amber: primary conversion actions only */
+  --color-accent-hover: #9E4908;   /* Warm Amber darkened ~8% (Brand Guide 6) */
+  --color-whatsapp: #15803D;       /* WhatsApp actions only */
+  --color-whatsapp-hover: #116B33;
+
+  --color-text: #1F2933;           /* Ink */
+  --color-text-muted: #5F6B76;     /* Slate: secondary text + meaningful form borders */
+
+  --color-background: #FFFFFF;
+  --color-background-warm: #FAF6EF; /* Warm Sand */
+
+  --color-border: #C9D3D8;         /* Border Grey: decorative only (1.5:1) */
+  --color-error: #B42318;          /* Alert Red */
+
+  /* Derived (not in the Brand Guide; documented in DESIGN-SYSTEM.md) */
+  --color-accent-on-dark: #F5D3A6; /* Eyebrows/labels on teal: 5.45:1 on Hope Teal, 7.56:1 on Deep Teal */
+  --color-on-dark-muted: #DCE9E8;  /* Secondary text on Hope Teal: 6.23:1 */
+  --color-tile-on-dark: rgba(255, 255, 255, 0.07);
+
+  /* v2 visual layer (decorative surfaces only; text colours still come from the Brand Guide) */
+  --color-sand: #F6EEE2;           /* deeper Warm Sand for alternating sections */
+  --color-peach: #F4D9C2;          /* decorative blobs and image backdrops */
+  --color-mint: #DDEDEA;           /* decorative teal tint */
+  --color-ink-deep: #082F2F;       /* darkest teal for overlays */
+  --shadow-lift: 0 24px 48px -20px rgba(8, 47, 47, 0.35);
+  --shadow-card: 0 1px 2px rgba(8, 47, 47, 0.06), 0 12px 32px -12px rgba(8, 47, 47, 0.18);
+  --radius-xl: 28px;
+  --color-line-on-dark: rgba(255, 255, 255, 0.18);
+
+  /* ---- Typography (Brand Guide 4) ---- */
+  --font-heading: "Lora", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Mobile scale (default; desktop overrides at 1024px below) */
+  --fs-h1: 2rem;        --lh-h1: 2.5rem;     /* 32 / 40 */
+  --fs-h2: 1.625rem;    --lh-h2: 2.125rem;   /* 26 / 34 */
+  --fs-h3: 1.25rem;     --lh-h3: 1.75rem;    /* 20 / 28 */
+  --fs-lead: 1.125rem;  --lh-lead: 1.75rem;  /* 18 / 28 */
+  --fs-body: 1rem;      --lh-body: 1.625rem; /* 16 / 26 */
+  --fs-button: 1rem;
+  --fs-caption: 0.875rem; --lh-caption: 1.25rem; /* 14 / 20 */
+  --fs-metric: 2.25rem; --lh-metric: 2.75rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --tracking-eyebrow: 0.08em;
+
+  /* ---- Layout (Brand Guide 5) ---- */
+  --container-width: 1200px;
+  --gutter: 16px;
+  --page-margin: 16px;
+
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 4px 16px rgba(15, 92, 92, 0.08);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --section-space: var(--space-7);   /* 48px mobile */
+
+  /* ---- Components ---- */
+  --header-height: 64px;
+  --button-height: 52px;
+  --input-height: 52px;
+  --touch-min: 48px;
+  --sticky-bar-height: 56px;
+  --icon-size: 24px;
+
+  --focus-ring: 3px solid var(--color-primary);
+  --focus-offset: 2px;
+
+  /* ---- Motion ---- */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+    --page-margin: 32px;
+    --header-height: 72px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-h1: 3rem;        --lh-h1: 3.5rem;     /* 48 / 56 */
+    --fs-h2: 2.25rem;     --lh-h2: 2.75rem;    /* 36 / 44 */
+    --fs-h3: 1.5rem;      --lh-h3: 2rem;       /* 24 / 32 */
+    --fs-lead: 1.25rem;   --lh-lead: 2rem;     /* 20 / 32 */
+    --fs-body: 1.0625rem; --lh-body: 1.75rem;  /* 17 / 28 */
+    --fs-button: 1.0625rem;
+    --fs-metric: 2.5rem;  --lh-metric: 3rem;
+
+    --section-space: var(--space-9);   /* 96px desktop */
+    --page-margin: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --header-height: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

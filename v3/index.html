@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hope Care · Leave a light on · In-home elder care in Kolkata</title>
+  <meta name="description" content="Doctors, nurses and caregivers at your parents' home in Kolkata, coordinated by one dedicated care manager. 24x7 emergency support and a free home assessment.">
+  <meta name="theme-color" content="#0b0611">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32.png">
+  <link rel="preload" href="../assets/fonts/lora-latin-italic-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="v3.css">
+  <script>
+    document.documentElement.classList.add("js");
+    if (/[?&]preview\b/.test(location.search)) document.documentElement.classList.add("is-preview");
+  </script>
+  <script src="../assets/js/config.js" defer></script>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="world.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- Intro: a single ember that becomes the word "hope" (decorative) -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__ember"></div>
+    <p class="loader__line"><span data-loader-text>Lighting the lamp</span> <span class="loader__pct" data-loader-pct>00</span></p>
+  </div>
+
+  <!-- The world: one particle system that follows the story -->
+  <canvas class="world" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
+
+  <header class="hdr">
+    <a class="hdr__logo" href="/" aria-label="Hope Care home">
+      <img src="../assets/images/brand/hope-care-logo.png" alt="Hope Care" width="215" height="85">
+    </a>
+    <p class="hdr__clock" aria-live="off"><span class="hdr__pulse" aria-hidden="true"></span>Kolkata <time data-clock="kolkata">--:--</time></p>
+    <div class="hdr__actions">
+      <a class="hdr__call" href="tel:+918240065815" data-cursor="Call">+91 82400 65815</a>
+      <a class="pill pill--glow magnetic" href="#contact" data-cursor="Book">Book a free assessment</a>
+      <button class="hdr__menu magnetic" type="button" aria-expanded="false" aria-controls="menu" data-cursor="Open">
+        <span class="hdr__menu-lines" aria-hidden="true"><i></i><i></i></span><span class="hdr__menu-text">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Main" hidden>
+    <ol class="menu__list">
+      <li><a href="/services/"><span>01</span>Services</a></li>
+      <li><a href="/care-plans/"><span>02</span>Care Plans</a></li>
+      <li><a href="/nri-elder-care/"><span>03</span>NRI &amp; Families</a></li>
+      <li><a href="/about/"><span>04</span>About</a></li>
+      <li><a href="/blog/"><span>05</span>Blog</a></li>
+      <li><a href="/contact/"><span>06</span>Contact</a></li>
+    </ol>
+    <div class="menu__side">
+      <p class="menu__label">Services</p>
+      <ul>
+        <li><a href="/services/doctor-at-home/">Doctor at Home</a></li>
+        <li><a href="/services/nursing-care/">Nursing Care</a></li>
+        <li><a href="/services/dementia-care/">Dementia Care</a></li>
+        <li><a href="/services/rehabilitation-physiotherapy/">Rehabilitation &amp; Physiotherapy</a></li>
+        <li><a href="/services/emergency-ambulance/">Emergency &amp; Ambulance</a></li>
+        <li><a href="/services/companionship-non-medical/">Companionship &amp; Non-Medical</a></li>
+      </ul>
+      <p class="menu__label">Talk to us, any hour</p>
+      <p><a href="tel:+918240065815">+91 82400 65815</a><br><a href="#" data-whatsapp="default">WhatsApp us <span class="sr">(opens WhatsApp)</span></a><br><a href="mailto:info@hopecare.services">info@hopecare.services</a></p>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- 0 · HERO: the word "hope", written in light -->
+    <section class="hero" data-scene="0" aria-labelledby="hero-title">
+      <div class="hero__top">
+        <p class="eyebrow" data-scramble>In-home elder care · Kolkata</p>
+        <p class="hero__now"><span data-hero-time>It's evening in Kolkata.</span> <span data-hero-mood>Someone should be with them.</span></p>
+      </div>
+      <div class="hero__spacer" aria-hidden="true"></div>
+      <div class="hero__bottom">
+        <h1 id="hero-title" class="hero__title split">
+          Trusted <em>in-home</em> elder care in Kolkata
+        </h1>
+        <div class="hero__aside">
+          <p>Doctors, nurses and caregivers at your parents’ home, coordinated by <strong>one dedicated care manager.</strong></p>
+          <div class="hero__ctas">
+            <a class="pill pill--glow magnetic" href="#contact" data-cursor="Book">Book a free assessment</a>
+            <a class="pill pill--ghost magnetic" href="#" data-whatsapp="default" data-cursor="Chat">WhatsApp us <span class="sr">(opens WhatsApp)</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="hero__scroll" aria-hidden="true"><span></span>Scroll to follow the light</p>
+    </section>
+
+    <!-- 0 · MANIFESTO: words light up as you read -->
+    <section class="manifesto" data-scene="0" aria-label="Our promise">
+      <p class="manifesto__text" data-light-words>
+        Your parents shouldn’t have to wait for help, and you shouldn’t have to wonder.
+        One care manager who knows them. Every visit coordinated. Every update shared.
+        Whatever the hour, wherever you are.
+      </p>
+      <ul class="promise">
+        <li><b data-count="1">1</b><span>dedicated care manager for your family</span></li>
+        <li><b>24x7</b><span>emergency help, ambulance and admission support</span></li>
+        <li><b data-count="6">6</b><span>care services under one plan</span></li>
+        <li><b>Free</b><span>face-to-face assessment at home</span></li>
+      </ul>
+    </section>
+
+    <!-- 1 · AUDIENCE: three roads, one door -->
+    <section class="roads" id="families" data-scene="1" aria-labelledby="roads-title">
+      <div class="wrap">
+        <p class="eyebrow" data-scramble>Wherever you live</p>
+        <h2 id="roads-title" class="h2 split">Three roads. <em>One door.</em></h2>
+        <p class="lede">Choose the path that fits your family. Every path starts with a conversation, and a free visit to your parents’ home.</p>
+        <ol class="roads__list hover-list">
+          <li>
+            <a href="#contact" data-img="../assets/images/photos/audience-kolkata.jpg" data-cursor="Book">
+              <span class="roads__n">I</span>
+              <span class="roads__name">Living in Kolkata</span>
+              <span class="roads__desc">Meet a care manager at your parents’ home for a free assessment, and start care when you are ready.</span>
+              <span class="roads__cta">Book assessment <i aria-hidden="true">→</i></span>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" data-img="../assets/images/photos/audience-india.jpg" data-cursor="Call me">
+              <span class="roads__n">II</span>
+              <span class="roads__name">Elsewhere in India</span>
+              <span class="roads__desc">Arrange care from another city, with one care manager who keeps you informed.</span>
+              <span class="roads__cta">Request a callback <i aria-hidden="true">→</i></span>
+            </a>
+          </li>
+          <li>
+            <a href="/nri-elder-care/" data-img="../assets/images/photos/audience-abroad.jpg" data-cursor="Read">
+              <span class="roads__n">III</span>
+              <span class="roads__name">Living abroad <small>(NRI)</small></span>
+              <span class="roads__desc">Arrange and oversee care from abroad, with calls at a time that suits your time zone.</span>
+              <span class="roads__cta">See how NRI care works <i aria-hidden="true">→</i></span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2 · SERVICES: one care manager at the centre, six services in orbit (pinned horizontal) -->
+    <section class="orbit" id="services" data-scene="2" aria-labelledby="orbit-title">
+      <div class="hpin">
+        <div class="hpin__sticky">
+          <div class="hpin__head">
+            <p class="eyebrow" data-scramble>Our services</p>
+            <h2 id="orbit-title" class="h2 split">One care manager. <em>Six ways</em> to care.</h2>
+            <p class="hpin__progress" aria-hidden="true"><span data-hpin-n>01</span> / 06 <i><b data-hpin-bar></b></i></p>
+          </div>
+          <ol class="hpin__track">
+            <li class="svc">
+              <a href="/services/doctor-at-home/" data-cursor="Explore">
+                <figure class="svc__img"><img src="../assets/images/photos/service-doctor.jpg" alt="" loading="lazy" width="800" height="1000"></figure>
+                <span class="svc__n">01</span>
+                <h3>Doctor at Home</h3>
+                <p>Doctor and dentist visits, regular health monitoring and diagnostic tests at home.</p>
+              </a>
+            </li>
+            <li class="svc">
+              <a href="/services/nursing-care/" data-cursor="Explore">
+                <figure class="svc__img"><img src="../assets/images/photos/service-nursing.jpg" alt="" loading="lazy" width="800" height="1000"></figure>
+                <span class="svc__n">02</span>
+                <h3>Nursing Care</h3>
+                <p>Trained nurses for daily care, recovery after hospital and ICU setup at home.</p>
+              </a>
+            </li>
+            <li class="svc">
+              <a href="/services/dementia-care/" data-cursor="Explore">
+                <figure class="svc__img"><img src="../assets/images/photos/service-dementia.jpg" alt="" loading="lazy" width="800" height="1000"></figure>
+                <span class="svc__n">03</span>
+                <h3>Dementia Care</h3>
+                <p>Patient, specialised support for memory loss, with guidance for the whole family.</p>
+              </a>
+            </li>
+            <li class="svc">
+              <a href="/services/rehabilitation-physiotherapy/" data-cursor="Explore">
+                <figure class="svc__img"><img src="../assets/images/photos/service-rehab.jpg" alt="" loading="lazy" width="800" height="1000"></figure>
+                <span class="svc__n">04</span>
+                <h3>Rehabilitation &amp; Physio</h3>
+                <p>Physiotherapy and speech therapy, plus orthopaedic, neurological and cardiac rehab.</p>
+              </a>
+            </li>
+            <li class="svc">
+              <a href="/services/emergency-ambulance/" data-cursor="Explore">
+                <figure class="svc__img"><img src="../assets/images/photos/service-emergency.jpg" alt="" loading="lazy" width="800" height="1000"></figure>
+                <span class="svc__n">05</span>
+                <h3>Emergency &amp; Ambulance</h3>
+                <p>24x7 emergency help, ambulance service and support with hospital admission.</p>
+              </a>
+            </li>
+            <li class="svc">
+              <a href="/services/companionship-non-medical/" data-cursor="Explore">
+                <figure class="svc__img"><img src="../assets/images/photos/service-companionship.jpg" alt="" loading="lazy" width="800" height="1000"></figure>
+                <span class="svc__n">06</span>
+                <h3>Companionship &amp; Non-Medical</h3>
+                <p>Company, outings, errands, pharmacy orders and wellness, from yoga to diet plans.</p>
+              </a>
+            </li>
+            <li class="svc svc--end">
+              <div>
+                <p class="svc__q">Not sure what your parents need?</p>
+                <p>A care manager will help you work it out, at no cost.</p>
+                <a class="pill pill--glow magnetic" href="#contact" data-cursor="Book">Book a free assessment</a>
+                <a class="link" href="/services/">View all services</a>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · HOW IT WORKS: a house whose window lights up -->
+    <section class="steps" data-scene="3" aria-labelledby="steps-title">
+      <div class="wrap steps__grid">
+        <div class="steps__intro">
+          <p class="eyebrow" data-scramble>How it works</p>
+          <h2 id="steps-title" class="h2 split">Three steps to <em>peace of mind.</em></h2>
+          <p class="steps__free"><b>Free</b> home assessment, no obligation</p>
+        </div>
+        <ol class="steps__list">
+          <li class="step">
+            <span class="step__n">01</span>
+            <div>
+              <h3>Free assessment</h3>
+              <p>A care manager visits your parents at home to understand their health, routine and what support would help.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__n">02</span>
+            <div>
+              <h3>Personalised care plan</h3>
+              <p>We recommend the right mix of services and agree the schedule and costs with you before care starts.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__n">03</span>
+            <div>
+              <h3>Care begins, family stays informed</h3>
+              <p>Your care manager coordinates every visit and keeps you updated, wherever you live.</p>
+            </div>
+          </li>
+          <li class="step step--cta"><a class="pill pill--glow magnetic" href="#contact" data-cursor="Book">Book a free assessment</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4 · PLANS: how much light do they need? -->
+    <section class="plans" id="plans" data-scene="4" aria-labelledby="plans-title">
+      <div class="wrap">
+        <p class="eyebrow" data-scramble>Care plans</p>
+        <h2 id="plans-title" class="h2 split">How much light <em>do they need?</em></h2>
+        <p class="lede">Care, frequency and pricing are agreed after a free, face-to-face assessment. <span class="flag">Draft: plan names and inclusions to be confirmed</span></p>
+        <ol class="plans__list">
+          <li class="plan" style="--lit:.35">
+            <div class="plan__lamp" aria-hidden="true"><i></i></div>
+            <h3>Light support</h3>
+            <p class="plan__for">For parents who are largely independent.</p>
+            <ul>
+              <li>Dedicated care manager</li>
+              <li>Doctor on call</li>
+              <li>24x7 emergency support</li>
+              <li>Regular family updates</li>
+            </ul>
+            <a class="link" href="#contact" data-plan="Light support">Enquire about Light support</a>
+          </li>
+          <li class="plan plan--feature" style="--lit:.7">
+            <p class="plan__badge">Most chosen <span class="flag">Draft</span></p>
+            <div class="plan__lamp" aria-hidden="true"><i></i></div>
+            <h3>Regular care</h3>
+            <p class="plan__for">For parents who need regular nursing or medical support.</p>
+            <ul>
+              <li>Dedicated care manager</li>
+              <li>Doctor on call</li>
+              <li>24x7 emergency support</li>
+              <li>Concierge help with medicines and errands</li>
+              <li>Regular family updates</li>
+            </ul>
+            <a class="link" href="#contact" data-plan="Regular care">Enquire about Regular care</a>
+          </li>
+          <li class="plan" style="--lit:1">
+            <div class="plan__lamp" aria-hidden="true"><i></i></div>
+            <h3>Round-the-clock care</h3>
+            <p class="plan__for">For parents with complex or round-the-clock needs.</p>
+            <ul>
+              <li>Dedicated care manager</li>
+              <li>Doctor on call</li>
+              <li>24x7 emergency support</li>
+              <li>Concierge help with medicines and errands</li>
+              <li>Regular family updates</li>
+            </ul>
+            <a class="link" href="#contact" data-plan="Round-the-clock care">Enquire about Round-the-clock care</a>
+          </li>
+        </ol>
+        <p class="plans__more"><a class="link" href="/care-plans/">Compare all plans</a></p>
+      </div>
+    </section>
+
+    <!-- 5 · NRI: two time zones, one care manager -->
+    <section class="nri" id="nri" data-scene="5" aria-labelledby="nri-title">
+      <div class="wrap nri__grid">
+        <div>
+          <p class="eyebrow" data-scramble>For NRIs and families outside Kolkata</p>
+          <h2 id="nri-title" class="h2 split">Living abroad? <em>Your parents are not alone.</em></h2>
+          <p class="lede">Regular updates, 24x7 emergency response and one person to call. We work in your time zone.</p>
+          <div class="nri__ctas">
+            <a class="pill pill--glow magnetic" href="#contact" data-cursor="Call me">Request a callback (any time zone)</a>
+            <a class="pill pill--ghost magnetic" href="#" data-whatsapp="nri" data-cursor="Chat">WhatsApp us <span class="sr">(opens WhatsApp)</span></a>
+          </div>
+        </div>
+        <div class="clocks" role="group" aria-label="Two homes, one care manager">
+          <div class="clocks__row">
+            <p class="clocks__city">Kolkata</p>
+            <p class="clocks__time"><time data-clock="kolkata">--:--</time></p>
+          </div>
+          <div class="clocks__row">
+            <p class="clocks__city">Where you are</p>
+            <p class="clocks__time"><time data-clock="local">--:--</time></p>
+          </div>
+          <p class="clocks__diff" data-clock-diff>Our emergency line is open 24x7, whatever the time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · WHY + STORIES -->
+    <section class="why" data-scene="5" aria-labelledby="why-title">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Care that treats your parents like family <i>✦</i> Care that treats your parents like family <i>✦</i></span>
+          <span>Care that treats your parents like family <i>✦</i> Care that treats your parents like family <i>✦</i></span>
+        </div>
+      </div>
+      <div class="wrap">
+        <p class="eyebrow" data-scramble>Why Hope Care</p>
+        <h2 id="why-title" class="h2 split">Why families <em>choose us.</em></h2>
+        <ul class="why__grid">
+          <li class="tilt"><span>i</span><h3>Dedicated care manager</h3><p>One person who knows your parents, coordinates every visit and answers your calls.</p></li>
+          <li class="tilt"><span>ii</span><h3>Doctor on call</h3><p>Medical advice when it’s needed, with home visits arranged through your care manager.</p></li>
+          <li class="tilt"><span>iii</span><h3>24x7 emergency support</h3><p>Help at any hour, including ambulance and hospital admission support.</p></li>
+          <li class="tilt"><span>iv</span><h3>Verified, trained caregivers</h3><p>Caregivers are verified and trained before they visit your parents.</p></li>
+        </ul>
+        <figure class="story">
+          <blockquote><p>“[Approved testimonial, two to four sentences, used with the family’s written consent.]”</p></blockquote>
+          <figcaption>[Name], [Relationship], [Location] · [Service] <span class="flag">Placeholder</span></figcaption>
+          <a class="link" href="/testimonials/">See all stories</a>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5 · GUIDES -->
+    <section class="guides" aria-labelledby="guides-title" data-scene="5">
+      <div class="wrap">
+        <p class="eyebrow" data-scramble>Guides for families</p>
+        <h2 id="guides-title" class="h2 split">Helpful reading, <em>from our care team.</em></h2>
+        <p class="flag">Draft articles: titles, links and images to be confirmed</p>
+        <ul class="guides__list hover-list">
+          <li><a href="/blog/family-checklist-care-at-home/" data-img="../assets/images/photos/blog-checklist.jpg" data-cursor="Read"><span class="guides__tag">Care guides</span><span class="guides__title">A family checklist for arranging care at home</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="/blog/routines-parent-living-with-dementia/" data-img="../assets/images/photos/blog-dementia.jpg" data-cursor="Read"><span class="guides__tag">Dementia</span><span class="guides__title">Everyday routines that help a parent living with dementia</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="/blog/staying-close-to-parents-from-abroad/" data-img="../assets/images/photos/blog-nri.jpg" data-cursor="Read"><span class="guides__tag">NRI guides</span><span class="guides__title">Staying close to parents in Kolkata from abroad</span><i aria-hidden="true">↗</i></a></li>
+        </ul>
+        <p><a class="link" href="/blog/">View all articles</a></p>
+      </div>
+    </section>
+
+    <!-- 5 · FAQ -->
+    <section class="faq" aria-labelledby="faq-title" data-scene="5">
+      <div class="wrap faq__grid">
+        <div>
+          <p class="eyebrow" data-scramble>FAQ</p>
+          <h2 id="faq-title" class="h2 split">Common <em>questions.</em></h2>
+          <p class="lede">Can’t find your answer? Ask us on WhatsApp. A real person replies.</p>
+          <a class="pill pill--ghost magnetic" href="#" data-whatsapp="question" data-cursor="Chat">WhatsApp us <span class="sr">(opens WhatsApp)</span></a>
+          <p class="flag">Draft answers: client to approve</p>
+        </div>
+        <div class="faq__list">
+          <details><summary>How does the free assessment work?</summary><p>A care manager visits your parents at home at a time that suits your family. They talk with your parents, and with you in person or by phone, about health, daily routine and the support that would help. You then decide whether, and when, to start care.</p></details>
+          <details><summary>How are caregivers verified?</summary><p>Caregivers are verified and trained before they visit your parents. Your care manager can explain the checks we carry out and the training each caregiver has completed.</p></details>
+          <details><summary>What happens in an emergency?</summary><p>Call our 24x7 number. We can help arrange an ambulance and hospital admission, and we keep your family informed. Your care manager follows up afterwards.</p></details>
+          <details><summary>Can I arrange care from abroad?</summary><p>Yes. Request a callback at a time that suits your time zone. Your care manager arranges the assessment with your parents and keeps you updated by phone or WhatsApp.</p></details>
+          <details><summary>How are plans priced?</summary><p>Pricing depends on the services your parents need and how often. After the free assessment, we recommend a plan and agree the schedule and costs with you before care starts.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · CONTACT: leave a light on -->
+    <section class="contact" id="contact" data-scene="6" aria-labelledby="contact-title">
+      <div class="wrap contact__grid">
+        <div class="contact__intro">
+          <p class="eyebrow" data-scramble>Get in touch</p>
+          <h2 id="contact-title" class="h2 h2--xl split">Leave a <em>light on.</em></h2>
+          <p class="lede">Talk to a care manager. Tell us a little about your parents and we will call back within [X] hours. <span class="flag">Placeholder</span></p>
+          <dl class="contact__list">
+            <div><dt>Call</dt><dd><a href="tel:+918240065815">+91 82400 65815</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="#" data-whatsapp="default">Chat with the founder <span class="sr">(opens WhatsApp)</span></a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:info@hopecare.services">info@hopecare.services</a></dd></div>
+            <div><dt>Address</dt><dd>13 Green Park, Block B, Kolkata 700089, India<br><a href="https://www.google.com/maps/search/?api=1&amp;query=13+Green+Park+Block+B+Kolkata+700089" target="_blank" rel="noopener">Open in Google Maps <span class="sr">(opens in a new tab)</span></a></dd></div>
+          </dl>
+        </div>
+
+        <form class="form" action="#" method="post" novalidate data-enquiry>
+          <h3 class="form__title">Book a free assessment</h3>
+          <p class="form__req">* Required</p>
+          <div class="field">
+            <input id="f-name" name="name" type="text" autocomplete="name" required placeholder=" " aria-describedby="f-name-err">
+            <label for="f-name">Your name *</label>
+            <p class="field__err" id="f-name-err"></p>
+          </div>
+          <div class="field">
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder=" " aria-describedby="f-phone-hint f-phone-err">
+            <label for="f-phone">Phone / WhatsApp *</label>
+            <p class="field__hint" id="f-phone-hint">Include the country code if outside India.</p>
+            <p class="field__err" id="f-phone-err"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <select id="f-who" name="who" required aria-describedby="f-who-err">
+                <option value="">Please choose</option>
+                <option>My mother</option><option>My father</option><option>Both parents</option><option>Myself</option><option>Another relative</option>
+              </select>
+              <label for="f-who" class="is-static">Who needs care? *</label>
+              <p class="field__err" id="f-who-err"></p>
+            </div>
+            <div class="field">
+              <select id="f-service" name="service" required aria-describedby="f-service-err">
+                <option value="">Please choose</option>
+                <option>Doctor at Home</option><option>Nursing Care</option><option>Dementia Care</option><option>Rehabilitation &amp; Physiotherapy</option><option>Emergency &amp; Ambulance</option><option>Companionship &amp; Non-Medical</option><option>Not sure yet</option>
+              </select>
+              <label for="f-service" class="is-static">Service needed *</label>
+              <p class="field__err" id="f-service-err"></p>
+            </div>
+          </div>
+          <div class="field">
+            <input id="f-city" name="city" type="text" autocomplete="address-level2" required placeholder=" " aria-describedby="f-city-hint f-city-err">
+            <label for="f-city">City / country *</label>
+            <p class="field__hint" id="f-city-hint">Where you live, e.g. Kolkata or London, UK.</p>
+            <p class="field__err" id="f-city-err"></p>
+          </div>
+          <div class="field">
+            <input id="f-time" name="best_time" type="text" placeholder=" " aria-describedby="f-time-hint">
+            <label for="f-time">Best time to call</label>
+            <p class="field__hint" id="f-time-hint">Add your time zone if you live outside India.</p>
+          </div>
+          <div class="field">
+            <textarea id="f-msg" name="message" rows="3" placeholder=" "></textarea>
+            <label for="f-msg">Message (optional)</label>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="f-web">Leave this field empty</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="pill pill--glow pill--block magnetic" type="submit" data-cursor="Send">Book a free assessment</button>
+          <p class="form__note">Your details stay private and are only used to arrange care.</p>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr" data-scene="7">
+    <div class="wrap ftr__grid">
+      <p class="ftr__about">In-home elder care in Kolkata. Doctors, nurses and caregivers at your parents’ home, coordinated by one dedicated care manager.</p>
+      <nav aria-label="Footer services">
+        <p class="ftr__h">Services</p>
+        <ul>
+          <li><a href="/services/doctor-at-home/">Doctor at Home</a></li>
+          <li><a href="/services/nursing-care/">Nursing Care</a></li>
+          <li><a href="/services/dementia-care/">Dementia Care</a></li>
+          <li><a href="/services/rehabilitation-physiotherapy/">Rehabilitation &amp; Physiotherapy</a></li>
+          <li><a href="/services/emergency-ambulance/">Emergency &amp; Ambulance</a></li>
+          <li><a href="/services/companionship-non-medical/">Companionship &amp; Non-Medical</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer company">
+        <p class="ftr__h">Company</p>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/care-plans/">Care Plans</a></li>
+          <li><a href="/nri-elder-care/">NRI &amp; Families</a></li>
+          <li><a href="/testimonials/">Testimonials</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="ftr__h">Contact</p>
+        <ul>
+          <li><a href="tel:+918240065815">+91 82400 65815</a></li>
+          <li><a href="mailto:info@hopecare.services">info@hopecare.services</a></li>
+          <li>13 Green Park, Block B, Kolkata 700089, India</li>
+        </ul>
+      </div>
+    </div>
+    <p class="ftr__word" aria-hidden="true">hope<em>care</em></p>
+    <div class="wrap ftr__legal">
+      <p>© 2026 Hope Care. All rights reserved.</p>
+      <a href="/legal/">Privacy &amp; Terms</a>
+      <button class="ftr__top" type="button" data-to-top>Back to the light ↑</button>
+    </div>
+  </footer>
+
+  <a class="wa-float magnetic" href="#" data-whatsapp="default" data-cursor="Chat" aria-label="WhatsApp us (opens WhatsApp)">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+  </a>
+
+  <img class="hover-img" alt="" aria-hidden="true" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+</body>
+</html>
